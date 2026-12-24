@@ -401,7 +401,7 @@ function Pick(props: {
 	useEffect(() => props.onLeave, []);
 
 	const question = picked.length
-		? `Picked for "${query}": ${picked.join(" ")}  ·  Ctrl+Enter when done`
+		? `Picked for "${query}": ${picked.join(" ")}  ·  Ctrl+Enter to learn`
 		: `Which emoji did you mean by "${query}"?`;
 	// Without results nothing is listed, not even the picked ones: Enter would untick the first.
 	const sections: Section[] = nothing
@@ -470,7 +470,7 @@ function Pick(props: {
 									{picked.length ? (
 										<ActionPanel.Section>
 											<Action
-												title="Next"
+												title={`Learn for "${query}"`}
 												icon={Icon.ArrowRight}
 												shortcut={{ modifiers: ["ctrl"], key: "return" }}
 												onAction={done}
@@ -492,7 +492,9 @@ function Pick(props: {
 			inset={Grid.Inset.Medium}
 			filtering={false}
 			searchBarPlaceholder="Search by name, look or feeling"
-			navigationTitle={chosen ? `${nameOf(chosen)}  ·  Enter ${picked.includes(chosen) ? "unticks" : "ticks"}` : question}
+			navigationTitle={chosen
+				? `${nameOf(chosen)}  ·  Enter ${picked.includes(chosen) ? "unticks" : "ticks"}${picked.length ? `  ·  Ctrl+Enter learns "${query}"` : ""}`
+				: question}
 			onSearchTextChange={search.onSearchTextChange}
 			onSelectionChange={(id) => {
 				if (emojiAt(sections, id)) search.onSelectionChange(id);

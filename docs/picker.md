@@ -47,15 +47,15 @@ Vicinae 0.31.2, checked in its source:
 
 ### 2. Which emoji did you mean by "mischief"?
 
-- **The question is the first section's title,** where they are looking, until the first tick. Without results it sits on the first section there is. Then it becomes `Picked for "mischief": 😏 😜  ·  Ctrl+Enter when done`.
+- **The question is the first section's title,** where they are looking, until the first tick. Without results it sits on the first section there is. Then it becomes `Picked for "mischief": 😏 😜  ·  Ctrl+Enter to learn`.
 - **Before typing:** the results after the first row, up to the 80th, since the wanted emoji is usually just below it. Then the browse sections.
 - **Typing** searches again. The placeholder is *Search by name, look or feeling*.
 - **Enter ticks or unticks,** always. A ticked emoji shows `✓ picked` under it; the others keep a blank title so nothing shifts. "Picked" is the last section, so a new search never lands on it. When a search finds nothing, no emoji are listed at all, or Enter would untick a picked one.
-- **The footer** says the selected emoji's name and what Enter does to it.
-- **Ctrl+Enter is Next.** It sits in its own section of the action panel, or Vicinae would give it Shift+Enter.
+- **The footer** says the selected emoji's name and what Enter does to it, then `Ctrl+Enter learns "mischief"`.
+- **Ctrl+Enter learns,** and the title and the footer say so once something is ticked. The user asked for that hint, 2026-12-25. It sits in its own section of the action panel, or Vicinae would give it Shift+Enter.
 - **Leaving saves a draft, not a lesson.** Ctrl+N on the same word brings the ticks back, and the next opening's first section says `Recent  ·  still picking for "mischief"? Ctrl+N`.
 
-### 3. After Next
+### 3. After learning
 
 Back to screen 1 with the original search, the picked emoji first in the order they were ticked, and the first one selected. A toast says **Got it. "mischief" now brings up 😏 😜**. Enter pastes, so the message they were writing isn't forgotten.
 
@@ -71,7 +71,7 @@ Opened with Ctrl+Shift+L or from the action panel, whatever was typed. A list wi
 |:---|:---|:---|
 | Enter | Paste, or copy by setting | Tick or untick |
 | Shift+Enter | The other one | |
-| Ctrl+Enter | Paste and teach the search that was left, when offered | Next |
+| Ctrl+Enter | Paste and teach the search that was left, when offered | Learn the ticked emoji |
 | Ctrl+N | Not here? Pick it | |
 | Ctrl+Shift+X | `Forget 😏 for "mischief"`, also drops a guess | |
 | Ctrl+Shift+L | Everything learned | |
@@ -89,7 +89,7 @@ Vicinae is GPL-3 and its extension API is ISC. These follow the built-in picker'
 
 ## Learning
 
-- A paste or copy saves a `pick`. Next saves a `fix`.
+- A paste or copy saves a `pick`. Learning ticked emoji saves a `fix`.
 - **A paste after a search was left saves a `miss`** for that search, and Ctrl+Enter a `link`, which counts for less than a `fix`. The user asked for that difference, 2026-12-24. Reading (agent's): the emoji someone settles for may not be the one they meant. One link keeps the emoji in the first row, never above a `fix`, and repeating it makes it stronger.
 - Forget saves a `forget` for the word the footer names, and removes what that search taught for that emoji, picks included.
 - **A misclick:** the same search pasted again within two minutes with another emoji replaces the first pick.

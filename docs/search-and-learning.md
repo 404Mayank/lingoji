@@ -26,7 +26,7 @@ A search is a feeling or a situation. Other pickers, Gboard's included, make peo
 | Several LLM passes to write vocabulary, 3 to 4 at least, with many Haiku agents | User |
 | A second set of passes on Gemini through Antigravity, with longer word lists and more angles | User |
 | Example searches are taught the way a user would teach them, by picking | User |
-| Picker wording and the separate tick-and-Next search | User |
+| Picker wording and the separate tick-and-learn search | User |
 | Several meanings per emoji, a separate personal layer, the lesson log, a recheck after each correction | Agent's proposal; the user refined the picker in reply and didn't object |
 | Standalone engine before any Vicinae work | Agent's proposal; same |
 | Two word tables combined | Agent's proposal, accepted by the user on 2026-12-24 |

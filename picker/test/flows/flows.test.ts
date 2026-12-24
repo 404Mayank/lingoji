@@ -62,7 +62,7 @@ describe("the picker in Vicinae's runner", { skip, concurrency: 4 }, () => {
 		assert.deepEqual(r.lessons(), [["pick", "sob", "😭"]]);
 	});
 
-	flow("quick ticks and Next lose nothing, and a search without results unticks nothing", [], async (r) => {
+	flow("quick ticks and Learn lose nothing, and a search without results unticks nothing", [], async (r) => {
 		const ui = await r.open();
 		await ui.type("mischief");
 		await ui.press("Not Here");
@@ -74,7 +74,7 @@ describe("the picker in Vicinae's runner", { skip, concurrency: 4 }, () => {
 		assert.deepEqual([ui.sections().length, ui.empty()], [0, 'Nothing for "xyzzyq"']);
 		await ui.type("smirk");
 		const actions = await ui.actions("😏");
-		await Promise.all([actions[0].run(), actions.find((x) => x.title === "Next")!.run()]);
+		await Promise.all([actions[0].run(), actions.find((x) => x.title.startsWith("Learn"))!.run()]);
 		await new Promise((done) => setTimeout(done, 300));
 		assert.deepEqual(r.lessons(), [["fix", "mischief", a, b, "😏"]]);
 	});
@@ -185,6 +185,7 @@ describe("the picker in Vicinae's runner", { skip, concurrency: 4 }, () => {
 		const [a] = ui.row();
 		await ui.press("Tick", a);
 		assert.match(ui.sections()[0].title, /Picked for "xyzzyq".*Ctrl\+Enter/);
+		assert.match(ui.footer(), /Enter unticks {2}· {2}Ctrl\+Enter learns "xyzzyq"$/);
 		await ui.close();
 		const next = await r.open();
 		assert.match(next.sections()[0].title, /still picking for "xyzzyq"/);
