@@ -1,6 +1,6 @@
 """Writes the dataset to build/dataset/, ready to look at and upload: our own phrases and the dataset card.
 
-Uploading is a separate step, on the user's word: hf upload <name> build/dataset --repo-type dataset
+Uploading is a separate step, on the user's word: docs/dataset.md, Releasing a version
 """
 import json
 import shutil

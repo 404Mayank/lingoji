@@ -14,4 +14,4 @@ Runs on Node's built-in TypeScript support, with no build step. Commands run fro
 
 Before changing a feature, read what the docs say it's for, how it should behave and what was tried. Build for that intent, and say so if the request conflicts with it.
 
-Keep docs current in the same change as the code, when something they say changes or is worth keeping. Condense a finished feature's working docs into its spec. Load the `project-docs` skill, where available, before editing docs, and tell agents you brief to do the same.
+Keep docs current in the same change as the code, when something they say changes or is worth keeping. Condense a finished feature's working docs into its spec. Load the `project-docs` skill before editing docs (if you don't have it, get it from [404Mayank/project-docs](https://github.com/404Mayank/project-docs)), and tell agents you brief to do the same.

@@ -33,7 +33,7 @@ Getting the Twitter table:
 
 `data/vocabulary.json`, our own [LLM passes](./search-and-learning.md#vocabulary), is an input too. Keep it in Git: making it again costs a full run.
 
-The script writes the word table, `data/emoji.json` and `test/ordinary-searches.json`. Licences for the borrowed phrases and searches are in `data/LICENSES.txt`.
+The script writes the word table, `data/emoji.json` and `test/ordinary-searches.json`. Licences for the borrowed phrases, searches and word tables are in `data/LICENSES.txt`, which goes into every release.
 
 ## Emoji vocabulary
 

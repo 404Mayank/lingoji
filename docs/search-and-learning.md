@@ -157,7 +157,7 @@ The screens, wording and keys are in [picker.md](./picker.md). What is typed on 
 `test/user-examples.json` holds the user's own searches from 2026-12-24. Where they weren't specific, the file follows these readings (agent's):
 
 - "yay" is for celebrating: 🎉 🥳 🎊.
-- 🥴 for "weird" was added later by the user, after the results below were measured.
+- 🥴 for "weird" was added later by the user.
 - "smh" brings up the head shake: 🙂‍↔️ first, because smh is "shaking my head", then 🙂‍↕️.
 
 Build the data first ([data-sources.md § Rebuilding](./data-sources.md#rebuilding)), then:

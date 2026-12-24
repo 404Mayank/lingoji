@@ -42,7 +42,7 @@ Then open Vicinae and run **Search Emoji by Mood**. To open it with a key, bind 
 
 **By hand:** unpack `lingoji.tar.gz` from the [latest release](https://github.com/404Mayank/lingoji/releases/latest) into `~/.local/share/vicinae/extensions`, creating the folder if needed and deleting an older `lingoji` in it first. Then restart Vicinae.
 
-**Uninstall:** remove it like any other extension, from its actions in Vicinae. Vicinae warns that all its data will be lost, but the words it learned are kept. To delete those too, first open lingoji, press Tab and choose **Delete Everything Learned**, under Settings.
+**Uninstall:** remove it like any other extension, from its actions in Vicinae. Vicinae warns that all its data will be lost, but the words it learned are kept. To delete those too, first open lingoji, press `Ctrl+B` for its actions and choose **Delete Everything Learned**, under Settings.
 
 Or do both with a script, which asks about the words:
 
@@ -71,12 +71,12 @@ To skip the question, end it with `| sh -s -- --keep-words` or `| sh -s -- --all
 | Key | What it does |
 |:---|:---|
 | Enter | Pastes the selected emoji, the first one unless you move |
-| Shift+Enter | Copies it |
+| Shift+Enter | Copies it. The setting swaps the two |
 | Ctrl+N | Not here? Pick the emoji you meant |
 | Ctrl+Enter | Pastes, and also teaches the word you gave up on, when the footer offers it |
 | Ctrl+Shift+X | Forgets the selected emoji for the word in the footer |
 | Ctrl+Shift+L | Lists everything learned |
-| Ctrl+K | All actions: pin, reset ranking, copy name, copy codepoint |
+| Ctrl+B | All actions: pin, reset ranking, copy name or codepoint, settings (Vicinae's own key for actions, if you changed it) |
 
 **Settings:** what Enter does (paste or copy), Adaptive learning, skin tone, and checking for updates.
 
@@ -84,7 +84,7 @@ To skip the question, end it with `| sh -s -- --keep-words` or `| sh -s -- --all
 
 Nothing you type is ever sent anywhere. Once a week lingoji asks GitHub for the latest version number, and shows **Update Available** in its actions when there is one. You can turn that off in the settings, and then it never goes online.
 
-What it learns is a plain text file, `~/.local/share/lingoji/lessons.jsonl`, with your searches and the emoji you used. Delete it to start over.
+What it learns is a plain text file, `~/.local/share/lingoji/lessons.jsonl`, with your searches and the emoji you used. **Delete Everything Learned** in its actions starts over.
 
 ## How it works
 

@@ -1,4 +1,4 @@
-// Prepares the engine's data so that it loads in well under 0.1 s.
+// Prepares the engine's data so that it loads in about 0.2 s instead of 0.9.
 // node scripts/build_index.ts <output folder>
 import { cpSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
