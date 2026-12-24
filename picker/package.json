@@ -1,0 +1,96 @@
+{
+	"$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+	"name": "lingoji",
+	"title": "Lingoji",
+	"description": "Find emoji by mood and slang. It learns your words.",
+	"icon": "icon.png",
+	"author": "zyrus",
+	"license": "MIT",
+	"categories": [
+		"Productivity"
+	],
+	"commands": [
+		{
+			"name": "search",
+			"title": "Search Emoji by Mood",
+			"description": "Find emoji by mood, slang or situation, and teach it your own words",
+			"mode": "view",
+			"preferences": [
+				{
+					"name": "defaultAction",
+					"title": "Default action",
+					"description": "What Enter does. Shift+Enter does the other one.",
+					"type": "dropdown",
+					"required": false,
+					"default": "paste",
+					"data": [
+						{
+							"title": "Paste",
+							"value": "paste"
+						},
+						{
+							"title": "Copy",
+							"value": "copy"
+						}
+					]
+				},
+				{
+					"name": "adaptiveLearning",
+					"title": "Adaptive learning",
+					"label": "Learn from retyped searches",
+					"description": "When a search fails and you type another word instead, Ctrl+Enter pastes the emoji and teaches it for the first word too. Counts for less than picking it yourself.",
+					"type": "checkbox",
+					"required": false,
+					"default": true
+				},
+				{
+					"name": "skinTone",
+					"title": "Skin tone",
+					"description": "Used for the emoji that take one",
+					"type": "dropdown",
+					"required": false,
+					"default": "none",
+					"data": [
+						{
+							"title": "👋 None",
+							"value": "none"
+						},
+						{
+							"title": "👋🏻 Light",
+							"value": "1F3FB"
+						},
+						{
+							"title": "👋🏼 Medium-light",
+							"value": "1F3FC"
+						},
+						{
+							"title": "👋🏽 Medium",
+							"value": "1F3FD"
+						},
+						{
+							"title": "👋🏾 Medium-dark",
+							"value": "1F3FE"
+						},
+						{
+							"title": "👋🏿 Dark",
+							"value": "1F3FF"
+						}
+					]
+				}
+			]
+		}
+	],
+	"scripts": {
+		"build": "node ../scripts/build_index.ts assets && vici build",
+		"test": "node --test 'test/*.test.ts'",
+		"test:flows": "node --test 'test/flows/*.test.ts'"
+	},
+	"dependencies": {
+		"@vicinae/api": "0.31.2"
+	},
+	"devDependencies": {
+		"@types/node": "^24.9.2",
+		"@types/react": "19.1.17",
+		"typescript": "5.9.2"
+	}
+}

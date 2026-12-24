@@ -1,0 +1,22 @@
+[
+  { "query": "lip bite", "emojis": ["🫦"] },
+  { "query": "puppy eye", "emojis": ["🥺"] },
+  { "query": "sheesh", "emojis": ["🥶"] },
+  { "query": "chill", "emojis": ["🥶"] },
+  { "query": "yay", "emojis": ["🎉", "🥳", "🎊"] },
+  { "query": "pray", "emojis": ["🛐"] },
+  { "query": "rose", "emojis": ["🥀"] },
+  { "query": "petal", "emojis": ["🥀"] },
+  { "query": "heartbreak", "emojis": ["🥀"] },
+  { "query": "disappointment", "emojis": ["🥀"] },
+  { "query": "sadness", "emojis": ["🥀"] },
+  { "query": "burnout", "emojis": ["🥀"] },
+  { "query": "mind blown", "emojis": ["🤯", "🫪"] },
+  { "query": "sob", "emojis": ["🤧", "😥", "😢", "😰", "🥺", "🥲", "🥹", "😭"] },
+  { "query": "cry", "emojis": ["🤧", "😥", "😢", "😰", "🥺", "🥲", "🥹", "😭"] },
+  { "query": "tounge", "emojis": ["😛", "😋", "👅"] },
+  { "query": "shy", "emojis": ["🫣"] },
+  { "query": "peek", "emojis": ["🫣"] },
+  { "query": "smh", "emojis": ["🙂‍↔️", "🙂‍↕️"] },
+  { "query": "weird", "emojis": ["🥴"] }
+]

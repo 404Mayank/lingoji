@@ -1,0 +1,600 @@
+[
+ {
+  "query": "skull",
+  "anyOf": [
+   "💀",
+   "☠️"
+  ]
+ },
+ {
+  "query": "lol",
+  "anyOf": [
+   "😂",
+   "🤣"
+  ]
+ },
+ {
+  "query": "party",
+  "anyOf": [
+   "🎉",
+   "🥳",
+   "🎊"
+  ]
+ },
+ {
+  "query": "clap",
+  "anyOf": [
+   "👏"
+  ]
+ },
+ {
+  "query": "star",
+  "anyOf": [
+   "⭐",
+   "🌟",
+   "✨"
+  ]
+ },
+ {
+  "query": "check",
+  "anyOf": [
+   "✅",
+   "✔️",
+   "☑️"
+  ]
+ },
+ {
+  "query": "cake",
+  "anyOf": [
+   "🎂",
+   "🍰",
+   "🧁"
+  ]
+ },
+ {
+  "query": "birthday",
+  "anyOf": [
+   "🎂",
+   "🥳",
+   "🎉",
+   "🎁",
+   "🎈"
+  ]
+ },
+ {
+  "query": "well done",
+  "anyOf": [
+   "👏",
+   "👍",
+   "🏆",
+   "🌟",
+   "🥇",
+   "🙌"
+  ]
+ },
+ {
+  "query": "puppy",
+  "anyOf": [
+   "🐶",
+   "🐕"
+  ]
+ },
+ {
+  "query": "praise",
+  "anyOf": [
+   "🙌",
+   "👏",
+   "🌟",
+   "🏆"
+  ]
+ },
+ {
+  "query": "camping",
+  "anyOf": [
+   "🏕️",
+   "⛺"
+  ]
+ },
+ {
+  "query": "dinner",
+  "anyOf": [
+   "🍽️",
+   "🍝",
+   "🍲",
+   "🥘"
+  ]
+ },
+ {
+  "query": "family",
+  "anyOf": [
+   "👪",
+   "👨‍👩‍👧",
+   "👨‍👩‍👧‍👦",
+   "👨‍👩‍👦"
+  ]
+ },
+ {
+  "query": "thumbs up",
+  "anyOf": [
+   "👍"
+  ]
+ },
+ {
+  "query": "ship it",
+  "anyOf": [
+   "🚀",
+   "🚢"
+  ]
+ },
+ {
+  "query": "reading",
+  "anyOf": [
+   "📖",
+   "📚"
+  ]
+ },
+ {
+  "query": "sleepy",
+  "anyOf": [
+   "😴",
+   "😪",
+   "🥱"
+  ]
+ },
+ {
+  "query": "sad",
+  "anyOf": [
+   "😢",
+   "😞",
+   "😔",
+   "☹️",
+   "🙁",
+   "😭"
+  ]
+ },
+ {
+  "query": "love",
+  "anyOf": [
+   "❤️",
+   "😍",
+   "🥰",
+   "💕"
+  ]
+ },
+ {
+  "query": "thanks",
+  "anyOf": [
+   "🙏"
+  ]
+ },
+ {
+  "query": "good luck",
+  "anyOf": [
+   "🤞",
+   "🍀"
+  ]
+ },
+ {
+  "query": "congrats",
+  "anyOf": [
+   "🎉",
+   "🥳",
+   "👏",
+   "🎊"
+  ]
+ },
+ {
+  "query": "rip",
+  "anyOf": [
+   "🪦",
+   "⚰️",
+   "💀"
+  ]
+ },
+ {
+  "query": "coffee",
+  "anyOf": [
+   "☕"
+  ]
+ },
+ {
+  "query": "beer",
+  "anyOf": [
+   "🍺",
+   "🍻"
+  ]
+ },
+ {
+  "query": "money",
+  "anyOf": [
+   "💰",
+   "💵",
+   "💸",
+   "🤑"
+  ]
+ },
+ {
+  "query": "eyes",
+  "anyOf": [
+   "👀"
+  ]
+ },
+ {
+  "query": "thinking",
+  "anyOf": [
+   "🤔"
+  ]
+ },
+ {
+  "query": "facepalm",
+  "anyOf": [
+   "🤦"
+  ]
+ },
+ {
+  "query": "shrug",
+  "anyOf": [
+   "🤷"
+  ]
+ },
+ {
+  "query": "wave",
+  "anyOf": [
+   "👋"
+  ]
+ },
+ {
+  "query": "hug",
+  "anyOf": [
+   "🤗",
+   "🫂"
+  ]
+ },
+ {
+  "query": "sick",
+  "anyOf": [
+   "🤒",
+   "🤢",
+   "🤧",
+   "😷"
+  ]
+ },
+ {
+  "query": "hospital",
+  "anyOf": [
+   "🏥"
+  ]
+ },
+ {
+  "query": "pray",
+  "anyOf": [
+   "🙏"
+  ]
+ },
+ {
+  "query": "church",
+  "anyOf": [
+   "⛪"
+  ]
+ },
+ {
+  "query": "usa",
+  "anyOf": [
+   "🇺🇸"
+  ]
+ },
+ {
+  "query": "pizza",
+  "anyOf": [
+   "🍕"
+  ]
+ },
+ {
+  "query": "cool",
+  "anyOf": [
+   "😎",
+   "🆒"
+  ]
+ },
+ {
+  "query": "angry",
+  "anyOf": [
+   "😠",
+   "😡",
+   "🤬"
+  ]
+ },
+ {
+  "query": "scared",
+  "anyOf": [
+   "😨",
+   "😱",
+   "😰"
+  ]
+ },
+ {
+  "query": "music",
+  "anyOf": [
+   "🎵",
+   "🎶"
+  ]
+ },
+ {
+  "query": "bug",
+  "anyOf": [
+   "🐛",
+   "🐞",
+   "🪲"
+  ]
+ },
+ {
+  "query": "warning",
+  "anyOf": [
+   "⚠️"
+  ]
+ },
+ {
+  "query": "coffee",
+  "anyOf": [
+   "☕"
+  ]
+ },
+ {
+  "query": "cat",
+  "anyOf": [
+   "🐈",
+   "🐈‍⬛"
+  ]
+ },
+ {
+  "query": "heart",
+  "anyOf": [
+   "❤️",
+   "💖",
+   "💕"
+  ]
+ },
+ {
+  "query": "birthday cake",
+  "anyOf": [
+   "🎂"
+  ]
+ },
+ {
+  "query": "sunflower",
+  "anyOf": [
+   "🌻"
+  ]
+ },
+ {
+  "query": "book",
+  "anyOf": [
+   "📖",
+   "📚"
+  ]
+ },
+ {
+  "query": "key",
+  "anyOf": [
+   "🔑",
+   "🗝️"
+  ]
+ },
+ {
+  "query": "sleeping face",
+  "anyOf": [
+   "😴"
+  ]
+ },
+ {
+  "query": "money",
+  "anyOf": [
+   "💵",
+   "💰"
+  ]
+ },
+ {
+  "query": "can't wait",
+  "anyOf": [
+   "🤩",
+   "😃"
+  ]
+ },
+ {
+  "query": "good luck",
+  "anyOf": [
+   "🤞"
+  ]
+ },
+ {
+  "query": "my bad",
+  "anyOf": [
+   "🙏",
+   "😅"
+  ]
+ },
+ {
+  "query": "spill the tea",
+  "anyOf": [
+   "🫖",
+   "☕"
+  ]
+ },
+ {
+  "query": "Monday mood",
+  "anyOf": [
+   "😩",
+   "😫"
+  ]
+ },
+ {
+  "query": "finally Friday",
+  "anyOf": [
+   "🥳",
+   "🎉"
+  ]
+ },
+ {
+  "query": "I have a crush",
+  "anyOf": [
+   "😍",
+   "🥰"
+  ]
+ },
+ {
+  "query": "send help",
+  "anyOf": [
+   "🆘",
+   "🙋"
+  ]
+ },
+ {
+  "query": "facepalm",
+  "anyOf": [
+   "🤦"
+  ]
+ },
+ {
+  "query": "fingers crossed",
+  "anyOf": [
+   "🤞"
+  ]
+ },
+ {
+  "query": "break a leg",
+  "anyOf": [
+   "🍀",
+   "🤞"
+  ]
+ },
+ {
+  "query": "pizza",
+  "anyOf": [
+   "🍕"
+  ]
+ },
+ {
+  "query": "dog",
+  "anyOf": [
+   "🐕",
+   "🐶"
+  ]
+ },
+ {
+  "query": "thumbs up",
+  "anyOf": [
+   "👍"
+  ]
+ },
+ {
+  "query": "umbrella",
+  "anyOf": [
+   "☂️",
+   "☔"
+  ]
+ },
+ {
+  "query": "airplane",
+  "anyOf": [
+   "✈️"
+  ]
+ },
+ {
+  "query": "laptop",
+  "anyOf": [
+   "💻"
+  ]
+ },
+ {
+  "query": "avocado",
+  "anyOf": [
+   "🥑"
+  ]
+ },
+ {
+  "query": "soccer ball",
+  "anyOf": [
+   "⚽"
+  ]
+ },
+ {
+  "query": "fire",
+  "anyOf": [
+   "🔥"
+  ]
+ },
+ {
+  "query": "crying face",
+  "anyOf": [
+   "😢",
+   "😭"
+  ]
+ },
+ {
+  "query": "rose",
+  "anyOf": [
+   "🌹"
+  ]
+ },
+ {
+  "query": "I'm exhausted",
+  "anyOf": [
+   "😩",
+   "🥱"
+  ]
+ },
+ {
+  "query": "that's awkward",
+  "anyOf": [
+   "😬"
+  ]
+ },
+ {
+  "query": "I'm dead",
+  "anyOf": [
+   "💀",
+   "☠️"
+  ]
+ },
+ {
+  "query": "that was so cringe",
+  "anyOf": [
+   "😬",
+   "🫣"
+  ]
+ },
+ {
+  "query": "plot twist",
+  "anyOf": [
+   "😲",
+   "🤯"
+  ]
+ },
+ {
+  "query": "touch grass",
+  "anyOf": [
+   "🌱",
+   "🌿"
+  ]
+ },
+ {
+  "query": "big yikes",
+  "anyOf": [
+   "😬",
+   "😳"
+  ]
+ },
+ {
+  "query": "TGIF",
+  "anyOf": [
+   "🥳",
+   "🎉"
+  ]
+ },
+ {
+  "query": "ghosted me",
+  "anyOf": [
+   "👻"
+  ]
+ }
+]

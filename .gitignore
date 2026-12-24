@@ -1,0 +1,6 @@
+data/raw/*
+!data/raw/agy/
+!data/raw/haiku-journal.jsonl
+data/table.*
+__pycache__/
+build/
