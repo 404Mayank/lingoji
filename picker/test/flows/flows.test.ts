@@ -1,7 +1,7 @@
 // Needs Vicinae on this machine and the prepared index in assets/. Builds into a scratch folder.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -219,6 +219,42 @@ describe("the picker in Vicinae's runner", { skip, concurrency: 4 }, () => {
 		await ui.press("Forget", "mischief:😏");
 		assert.deepEqual(ui.list().map(([, ...rows]) => rows), [["petal:🥀"], ["sob:😭"]]);
 		assert.deepEqual(r.lessons(), [["forget", "mischief", "😏"]]);
+	});
+
+	flow("everything learned can be deleted at once, after a yes", [{ kind: "fix", query: "mischief", emojis: ["😏"] }, { kind: "pick", query: "sob", emojis: ["😭"] }], async (r) => {
+		const ui = await r.open();
+		await ui.type("mischief");
+		await ui.press("Pin Emoji", "😏");
+		ui.answer(false);
+		await ui.press("Delete Everything");
+		assert.equal(ui.row()[0], "😏");
+		assert.equal(r.store.lessons().length, 2);
+		ui.answer(true);
+		await ui.press("Delete Everything");
+		assert.notEqual(ui.row()[0], "😏");
+		assert.deepEqual([r.store.lessons(), r.store.pins(), r.saved()], [[], [], false]);
+		await ui.close();
+		const next = await r.open();
+		assert.equal(next.sections()[0].title, "Smileys");
+		await next.type("mischief");
+		assert.notEqual(next.row()[0], "😏");
+	});
+
+	flow("a newer version is offered, unless checking is off", [], async (r) => {
+		mkdirSync(r.support, { recursive: true });
+		// Checked just now, so that nothing goes online here.
+		writeFileSync(join(r.support, "update.json"), JSON.stringify({ checked: Date.now(), latest: "99.0.0" }));
+		const offers = async (checkForUpdates: boolean) => {
+			const ui = await r.open({ checkForUpdates });
+			const found = (await ui.actions()).some((a) => a.title === "Update Available: 99.0.0");
+			if (found) {
+				await ui.press("Update Available");
+				assert.match(JSON.stringify(ui.calls), /github.com\/404Mayank\/lingoji\/releases\/latest/);
+			}
+			await ui.close();
+			return found;
+		};
+		assert.deepEqual([await offers(true), await offers(false)], [true, false]);
 	});
 
 	flow("pins come first, and a reset emoji leaves the recent ones", [{ kind: "pick", query: "cry", emojis: ["😭"] }, { kind: "pick", query: "ha", emojis: ["😂"] }], async (r) => {

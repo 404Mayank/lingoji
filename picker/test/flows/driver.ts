@@ -1,6 +1,6 @@
 // Uses the built picker the way Vicinae does, in Vicinae's own extension runner, without a window.
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -72,6 +72,7 @@ export async function start(build: string, lessons: Omit<Lesson, "at">[] = []) {
 		let view = 0;
 		let screens = 0;
 		let session = "";
+		let confirms = true;
 		const send = (message: Props) =>
 			call("Manager/messageExtension", { session_id: session, payload: JSON.stringify({ jsonrpc: "2.0", ...message }) });
 		onMessage = ({ id, method, params }) => {
@@ -84,14 +85,14 @@ export async function start(build: string, lessons: Omit<Lesson, "at">[] = []) {
 			} else if (method && id !== undefined) {
 				calls.push({ method, params });
 				const kitty = { id: "1", title: "", active: true, bounds: { x: 0, y: 0, width: 1, height: 1 }, app: { id: "kitty", name: "kitty" } };
-				send({ id, result: method === "WindowManagement/getActiveWindow" ? kitty : true });
+				send({ id, result: method === "WindowManagement/getActiveWindow" ? kitty : method === "UI/confirmAlert" ? confirms : true });
 			}
 		};
 		({ session_id: session } = await call("Manager/load", {
 			opts: {
 				extension_id: "lingoji", extension_name: "lingoji", command_name: "search", owner_or_author_name: "", vicinae_path: dir, entrypoint,
 				env: "Production", mode: "View", launch_type: "User", arguments: {}, capabilities: { windowManagement: true }, is_raycast: false,
-				preferences: { defaultAction: "paste", adaptiveLearning: true, skinTone: "none", ...preferences },
+				preferences: { defaultAction: "paste", adaptiveLearning: true, checkForUpdates: false, skinTone: "none", ...preferences },
 			},
 		}));
 		call("Manager/ready", { session_id: session });
@@ -107,6 +108,10 @@ export async function start(build: string, lessons: Omit<Lesson, "at">[] = []) {
 		};
 		const ui = {
 			calls,
+			/** Answers the next questions with yes or no. */
+			answer: (yes: boolean) => {
+				confirms = yes;
+			},
 			/** Every section title, with its emoji. */
 			sections: () => kids(view).filter((n) => nodes.get(n)!.$t === "grid-section").map((n) => ({
 				title: nodes.get(n)!.title as string,
@@ -160,11 +165,13 @@ export async function start(build: string, lessons: Omit<Lesson, "at">[] = []) {
 		return ui;
 	}
 	const store = new Store(data);
+	/** Where Vicinae keeps files of the extension itself. */
+	const support = join(dir, "support", "lingoji");
 	/** What was saved since the start. */
 	const saved = () => store.lessons().slice(lessons.length).map((l) => [l.kind, l.query, ...l.emojis]);
 	const stop = () => {
 		child.kill();
 		rmSync(dir, { recursive: true });
 	};
-	return { open, store, lessons: saved, stop };
+	return { open, store, support, lessons: saved, saved: () => existsSync(data), stop };
 }

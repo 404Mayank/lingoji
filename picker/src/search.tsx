@@ -1,5 +1,5 @@
 import {
-	Action, ActionPanel, Clipboard, closeMainWindow, environment, getFrontmostApplication, getPreferenceValues, Grid, Icon,
+	Action, ActionPanel, Alert, Clipboard, closeMainWindow, confirmAlert, environment, getFrontmostApplication, getPreferenceValues, Grid, Icon,
 	open, openCommandPreferences, PopToRootType, showToast, Toast, useNavigation,
 } from "@vicinae/api";
 import { join } from "node:path";
@@ -10,7 +10,9 @@ import { loadNames } from "../../src/meanings.ts";
 import { Attempts } from "./attempts.ts";
 import { LearnedList } from "./learned.tsx";
 import { type Draft, recent, Store } from "./store.ts";
+import manifest from "../package.json";
 import { toned as inTone } from "./tone.ts";
+import { RELEASES, Updates } from "./update.ts";
 
 const RESULTS = 40;
 const FURTHER_DOWN = 80;
@@ -20,6 +22,7 @@ const FIRST_SCREEN_MS = 30;
 const LETTERS_LAG_MS = 40;
 
 const store = new Store();
+const updates = new Updates(environment.supportPath, manifest.version);
 const lessons = store.lessons();
 let loaded: Engine | undefined;
 function engine(): Engine {
@@ -42,6 +45,7 @@ interface Preferences {
 	defaultAction?: "paste" | "copy";
 	adaptiveLearning?: boolean;
 	skinTone?: string;
+	checkForUpdates?: boolean;
 }
 
 /** False when it changes nothing in the engine. Picks and resets are saved even then, for "Recent". */
@@ -148,7 +152,8 @@ export default function Search() {
 	const { text, hits } = search.shown;
 	const query = text.trim();
 	const nothing = query !== "" && !hits.length;
-	const { adaptiveLearning = true, defaultAction = "paste" } = getPreferenceValues<Preferences>();
+	const { adaptiveLearning = true, defaultAction = "paste", checkForUpdates = true } = getPreferenceValues<Preferences>();
+	const newer = useMemo(() => (checkForUpdates ? updates.available() : undefined), []);
 	const leftFor = (text: string) => (text && adaptiveLearning ? attempts.current.left(text).filter((word) => !nameOf(word)) : []);
 	const left = leftFor(query);
 	/** The search this emoji may have been meant for: one it has something to do with, or a word we don't know. */
@@ -157,6 +162,8 @@ export default function Search() {
 	useEffect(() => {
 		const timer = setTimeout(engine, FIRST_SCREEN_MS);
 		getFrontmostApplication().then((a) => setApp(a.name), () => {});
+		// Shown from the next opening on. Failing only means there was no connection.
+		if (checkForUpdates) updates.check().catch(() => {});
 		return () => clearTimeout(timer);
 	}, []);
 
@@ -188,6 +195,22 @@ export default function Search() {
 				}}
 			/>,
 		);
+	};
+	const deleteAll = async () => {
+		const sure = await confirmAlert({
+			title: "Delete everything lingoji learned?",
+			message: "Your words, recent emoji and pins are deleted. This can't be undone.",
+			primaryAction: { title: "Delete Everything", style: Alert.ActionStyle.Destructive },
+		});
+		if (!sure) return;
+		store.deleteAll();
+		lessons.length = 0;
+		loaded = undefined;
+		attempts.current.clear();
+		setDraft(undefined);
+		setPins([]);
+		search.refresh();
+		await showToast({ title: "Deleted everything lingoji learned" });
 	};
 	const notHere = (
 		<Action
@@ -305,7 +328,18 @@ export default function Search() {
 						/>
 					) : null}
 					<Action title="Everything Learned" icon={Icon.Bookmark} shortcut={{ modifiers: ["ctrl", "shift"], key: "l" }} onAction={showLearned} />
+					{newer ? (
+						<Action
+							title={`Update Available: ${newer}`}
+							icon={Icon.Download}
+							onAction={async () => {
+								await open(RELEASES);
+								await closeMainWindow();
+							}}
+						/>
+					) : null}
 					<Action title="Settings" icon={Icon.Cog} onAction={openCommandPreferences} />
+					<Action title="Delete Everything Learned" icon={Icon.Trash} style={Action.Style.Destructive} onAction={deleteAll} />
 					<Action
 						title="Open the Built-in Picker"
 						icon={Icon.Emoji}

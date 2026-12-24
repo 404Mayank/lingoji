@@ -83,6 +83,7 @@ Ctrl+Enter always means "teach this". The action panel (Tab) also has:
 - **Copy Name** and **Copy Unicode Codepoint**, which gives every part of an emoji made of several.
 - **Reset Ranking:** forgets every pick of that emoji and takes it out of "Recent". What was taught on purpose stays.
 - **Pin Emoji** and **Unpin Emoji.**
+- **Delete Everything Learned,** under Settings: after a yes, deletes the lessons, recent emoji, pins and draft. The user wanted it with the settings, 2026-12-25, but Vicinae's settings page has no buttons. Vicinae's own uninstall removes only the extension and runs nothing of ours, so this is how the words go too.
 - **Open the Built-in Picker,** which has arrows, maths and currency signs.
 
 Vicinae is GPL-3 and its extension API is ISC. These follow the built-in picker's actions, written from scratch.
@@ -103,7 +104,8 @@ Vicinae is GPL-3 and its extension API is ISC. These follow the built-in picker'
 - **The footer follows the selection** without redrawing the grid, which is kept in a `useMemo`. Anything an emoji's actions depend on has to be in its list.
 - **Targets:** results within 100 ms of a keystroke, about 35 ms of which are Vicinae's own waits. When keys queue up, only the latest text is searched. Measure a production build; development workers start slower.
 - **Files:** in `~/.local/share/lingoji/`, outside Vicinae's folders so that removing the extension doesn't delete them. `lessons.jsonl` has one line per lesson, written synchronously before the window closes. A damaged line is skipped, never dropped from the file. `draft.json` holds unfinished ticks and `pins.json` the pinned emoji.
-- **Settings:** Default action (Paste), Adaptive learning (on) and skin tone, applied to the emoji that take one (`tone.ts`): most families don't, and come out broken if toned.
+- **Updates:** once a week the picker asks GitHub for the latest release (`update.ts`) and, from the next opening on, shows `Update Available: 0.2.0` in the action panel, which opens the release page. It installs nothing itself. On by default, agreed with the user on 2026-12-25: hardly anyone would find the switch. The version is the one in `picker/package.json`; raise it with every release.
+- **Settings:** Default action (Paste), Adaptive learning (on), checking for updates (on) and skin tone, applied to the emoji that take one (`tone.ts`): most families don't, and come out broken if toned.
 - **Installing a change:** `npm run build` in `picker/`, which also prepares the index, then `vicinae 'vicinae://api/extensions/develop/refresh?id=lingoji'`. Vicinae doesn't notice a new extension folder by itself.
 - **"Worker lingoji:search exited with code 1"** in Vicinae's log after every close is Vicinae ending the worker, not a crash.
 - **Win+.** opens it since 2026-12-25, when the user made it their default. The built-in picker moved to Win+Shift+.

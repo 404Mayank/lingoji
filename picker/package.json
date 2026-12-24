@@ -2,6 +2,7 @@
 	"$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
 	"name": "lingoji",
 	"title": "Lingoji",
+	"version": "0.1.0",
 	"description": "Find emoji by mood and slang. It learns your words.",
 	"icon": "icon.png",
 	"author": "zyrus",
@@ -76,6 +77,15 @@
 							"value": "1F3FF"
 						}
 					]
+				},
+				{
+					"name": "checkForUpdates",
+					"title": "Updates",
+					"label": "Check for updates",
+					"description": "Once a week, asks GitHub for the latest version and says so in the actions. Nothing is installed by itself. Off means lingoji never goes online.",
+					"type": "checkbox",
+					"required": false,
+					"default": true
 				}
 			]
 		}

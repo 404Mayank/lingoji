@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { Lesson } from "../../src/engine.ts";
@@ -13,7 +13,7 @@ export interface Draft {
 export class Store {
 	private readonly dir: string;
 
-	constructor(dir = join(process.env.XDG_DATA_HOME ?? join(homedir(), ".local/share"), "lingoji")) {
+	constructor(dir = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "lingoji")) {
 		this.dir = dir;
 	}
 
@@ -66,6 +66,12 @@ export class Store {
 		if (!draft.picked.length) return this.clearDraft();
 		mkdirSync(this.dir, { recursive: true });
 		writeFileSync(this.draftFile, JSON.stringify(draft));
+	}
+
+	/** Deletes everything lingoji has saved. The folder goes too, unless something else is in it. */
+	deleteAll(): void {
+		for (const file of [this.log, this.draftFile, this.pinFile]) rmSync(file, { force: true });
+		if (existsSync(this.dir) && !readdirSync(this.dir).length) rmdirSync(this.dir);
 	}
 
 	clearDraft(): void {

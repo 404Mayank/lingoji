@@ -7,6 +7,7 @@ import type { Lesson } from "../../src/engine.ts";
 import { Attempts } from "../src/attempts.ts";
 import { recent, Store } from "../src/store.ts";
 import { toned } from "../src/tone.ts";
+import { isNewer, Updates } from "../src/update.ts";
 
 const pick = (query: string, emoji: string, at = 0): Lesson => ({ kind: "pick", query, emojis: [emoji], at });
 const folder = () => join(mkdtempSync(join(tmpdir(), "lingoji-")), "data");
@@ -101,6 +102,25 @@ test("a skin tone goes only on emoji that come in one", () => {
 	assert.equal(tone("🧑‍🤝‍🧑"), "🧑🏽‍🤝‍🧑🏽");
 	for (const emoji of ["👨‍👩‍👧‍👦", "😭", "🔥"]) assert.equal(tone(emoji), emoji);
 	assert.equal(toned("👍", "none"), "👍");
+});
+
+test("checks for a new version once a week, and only offers a later one", async (t) => {
+	assert.deepEqual([isNewer("0.10.0", "0.9.1"), isNewer("0.1.0", "0.1.0"), isNewer("0.1.0", "0.2.0")], [true, false, false]);
+	let tag = "v0.2.0";
+	const get = t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ tag_name: tag })));
+	const updates = new Updates(folder(), "0.1.0");
+	const day = 24 * 60 * 60 * 1000;
+	assert.equal(updates.available(), undefined);
+	await updates.check(100 * day);
+	assert.equal(updates.available(), "0.2.0");
+	await updates.check(106 * day);
+	assert.equal(get.mock.callCount(), 1);
+	tag = "nonsense";
+	await updates.check(108 * day);
+	assert.deepEqual([get.mock.callCount(), updates.available()], [2, "0.2.0"]);
+	get.mock.mockImplementation(async () => Promise.reject(new Error("offline")));
+	await assert.rejects(updates.check(120 * day));
+	assert.equal(updates.available(), "0.2.0");
 });
 
 test("after teaching, earlier searches are done with", () => {
